@@ -20,8 +20,8 @@ Core `implement` and `constitution` are untouched. So is `taskstoissues`: core u
 from 1.3 the opt-in `github` extension (`specify extension add github`, command
 `speckit.github.taskstoissues`); the `[O#]` labels stay in issue titles. `clarify`, `analyze` and
 `converge` are replaced because the core versions inventory `FR-###`, `SC-###` and user stories and
-write answers into those sections, which an intent spec does not have. `checklist` is replaced because the core version
-asks its questions as a table of lettered options to type back.
+write answers into those sections, which an intent spec does not have. `checklist` is replaced because
+the core version asks its questions as a table of lettered options to type back.
 
 Every command that asks the user something carries the same "Asking the user" rule: use the agent's
 structured question tool when it has one (`AskUserQuestion` in Claude Code), one decision per question
@@ -243,7 +243,7 @@ The steps below are written to be followed as they stand, by a person or an agen
 
 ### How the installer works
 
-Use the script rather than `specify preset add` directly. Spec Kit (checked on 1.1.1) registers
+Use the script rather than `specify preset add` directly. Spec Kit (checked up to 1.4.0) registers
 preset and extension commands for the active integration only, so a project with omp, Claude Code and
 Codex installed would get the intent commands in one of them and keep the core ones in the others. The
 script installs through Spec Kit for the default integration, renders each other integration in a
@@ -255,6 +255,11 @@ Commands are materialised at install time: rerun the script after updating the c
 `specify integration upgrade`, or after adding an integration. It is safe to run repeatedly; an extension
 left out with `-NoFeatureId` or `-NoCompanion` is removed, hooks included, if an earlier run installed
 it. An integration for which Spec Kit renders no intent command is reported as skipped, not installed.
+
+Each run overwrites `.specify/presets/intent/` and the extension folders under `.specify/extensions/`.
+A project change to an intent template does not belong there: put the whole changed template in
+`.specify/templates/overrides/<name>.md`, which Spec Kit resolves above every preset. That copy no
+longer receives changes to the intent template, so compare it after each update.
 
 ### Upgrading Spec Kit
 
@@ -268,9 +273,14 @@ To refresh them:
 3. Run the installer again (step 5).
 4. Check the template again (step 6), and review `git diff`.
 
-On a test project upgraded from 1.1.1 to 1.4.0 this refreshed the core scripts, kept the intent
-commands and the verify hook, kept Claude as the default integration, and removed the core
-`taskstoissues` command (see above).
+Between steps 2 and 3, every integration except the default one has the core commands again; step 3
+puts the intent commands back. On a test project upgraded from 1.1.1 to 1.4.0, and on five live
+projects with Claude, Codex and omp installed, in PowerShell and bash, this refreshed the core scripts,
+kept the verify hook, left the default integration unchanged, and removed the core `taskstoissues`
+command (see above).
+
+`--force` overwrites files, so an agent in auto mode may be refused permission for step 2. A person then
+runs it, for example by typing `! specify integration upgrade claude --force` in Claude Code.
 
 Projects that set rules in `.specify/memory/constitution.md` keep them; the commands read it. That is why
 step 7 checks it: a rule there that demands artifacts this preset makes optional gives the agent two
