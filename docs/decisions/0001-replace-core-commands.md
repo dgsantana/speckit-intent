@@ -33,6 +33,13 @@ was checked against.
   `converge.md:111-137` build their inventories from `FR-###`, `SC-###` and user stories.
 - **measured**: on a scratch Spec Kit 1.1.1 project with Claude and Codex integrations, `install.ps1`
   renders all six replacements for both (2026-10-06).
+- **measured**: Spec Kit 1.4.0 (2026-11-13): between 1.1.1 and 1.4.0 only two core commands changed.
+  `taskstoissues` moved to the opt-in `github` extension in 1.3.0 and still works on an intent tasks.md.
+  Since 1.2.6, `specify` writes `spec.md` from the `resolve-template` script's output, so layers that
+  append to or wrap `spec-template` apply. The intent `specify` now does the same, and `plan` for
+  `decision-template`; the script exists from 1.1.1. With the intent commands installed, `specify
+  integration upgrade` refuses without `--force`; with it, and the installer run again, a 1.1.1 project
+  upgraded to 1.4.0 keeps the intent commands and the verify hook. `install.ps1` and `install.sh` render every command for Claude and Codex on 1.4.0.
 - **assumption**: agents follow the longer of two conflicting instruction sets. Stated in the README from
   experience with the preset's first version; not measured.
 

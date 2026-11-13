@@ -27,8 +27,9 @@ BeforeAll {
     $reference = Get-AskSection (Join-Path $repo 'preset/commands/speckit.specify.md')
     $targetReference = Get-Section (Join-Path $repo 'preset/commands/speckit.plan.md') 'Changing the target'
 
-    # Core Spec Kit 1.1.1 command names, plus every command this repository provides.
-    $known = @('speckit.implement', 'speckit.constitution', 'speckit.taskstoissues') +
+    # Core Spec Kit command names that every supported version has, plus every command this repository
+    # provides.
+    $known = @('speckit.implement', 'speckit.constitution') +
         @(Get-ChildItem -Path (Join-Path $repo 'preset'), (Join-Path $repo 'extensions') -Filter '*.md' -Recurse |
             Where-Object { $_.Directory.Name -eq 'commands' } | ForEach-Object BaseName)
 }

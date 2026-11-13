@@ -92,9 +92,10 @@ changes section; edit it directly, and a loosening still needs the user's confir
    - Neither: ask the user once whether to keep decision records in `docs/decisions/`. Write the answer
      to `.specify/intent.json` (`"decision_records": "docs/decisions"` or `false`) so it is not asked again.
 
-   A new record in `docs/decisions/` is `<yyyyMMdd>-<slug>.md` from the resolved `decision-template`
-   (`specify preset resolve decision-template`), with no index file, so two branches never conflict over
-   a number. With `false`, the Choice is the record.
+   A new record in `docs/decisions/` is `<yyyyMMdd>-<slug>.md`, started from the `TEMPLATE_CONTENT` of
+   `.specify/scripts/bash/resolve-template.sh decision-template --json` (sh) or
+   `.specify/scripts/powershell/resolve-template.ps1 decision-template -Json` (ps), with no index file,
+   so two branches never conflict over a number. With `false`, the Choice is the record.
 
 5. **Supporting documents only when they earn their place.** Write `research.md` only for an
    investigation whose findings the tasks depend on; `contracts/` only for an interface other code or

@@ -4,6 +4,10 @@ handoffs:
   - label: Plan It
     agent: speckit.plan
     prompt: Plan the change that reaches the spec's outcomes
+scripts:
+  sh: scripts/bash/resolve-template.sh spec-template --json
+  ps: scripts/powershell/resolve-template.ps1 spec-template -Json
+  py: scripts/python/resolve_template.py spec-template --json
 ---
 
 ## User Input
@@ -49,8 +53,9 @@ it or change it; do not ask the user to rank a list.
    `feature_numbering` (`sequential` or absent: next free `NNN` under `specs/`; `timestamp`:
    `YYYYMMDD-HHMMSS`), giving `specs/<prefix>-<slug>/`.
 
-   Then, either way: create the directory, copy the resolved `spec-template` (the preset stack's, as
-   `specify preset resolve spec-template` reports) to `spec.md`, and write
+   Then, either way: run `{SCRIPT}` from the repository root; if it fails, stop and report its error.
+   Create the directory, write the script's `TEMPLATE_CONTENT` to `spec.md` (not a template file from
+   disk: a layer that appends to or wraps the template leaves no single file with all of it), and write
    `{"feature_directory": "<that path>"}` to `.specify/feature.json`. A hook only names the directory;
    this command creates it, and creates no git branch. One feature per invocation.
 

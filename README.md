@@ -16,16 +16,18 @@ branch hooks and anything that reads `tasks.md` keep working.
 | `extensions/companion` | Extension | Adds `speckit.companion.show`: visual questions in a local browser tab, each settled choice recorded in the spec or plan |
 | `extensions/feature-id` | Extension | Names feature directories `<yyyyMMdd>-<hash>-<slug>` instead of `NNN-slug`; allocator, audit and migration scripts |
 
-Core `implement`, `constitution` and `taskstoissues` are untouched. `clarify`, `analyze` and `converge`
-are replaced because the core versions inventory `FR-###`, `SC-###` and user stories and write answers
-into those sections, which an intent spec does not have. `checklist` is replaced because the core version
+Core `implement` and `constitution` are untouched. So is `taskstoissues`: core up to Spec Kit 1.2, and
+from 1.3 the opt-in `github` extension (`specify extension add github`, command
+`speckit.github.taskstoissues`); the `[O#]` labels stay in issue titles. `clarify`, `analyze` and
+`converge` are replaced because the core versions inventory `FR-###`, `SC-###` and user stories and
+write answers into those sections, which an intent spec does not have. `checklist` is replaced because the core version
 asks its questions as a table of lettered options to type back.
 
 Every command that asks the user something carries the same "Asking the user" rule: use the agent's
 structured question tool when it has one (`AskUserQuestion` in Claude Code), one decision per question
 with the recommendation first, and propose an order rather than asking the user to rank a list. Spec Kit
-1.1.1 has no notion of such tools, so without this the agent prints tables and waits for a typed letter. `taskstoissues` keeps working; the
-`[O#]` labels stay in issue titles.
+(checked up to 1.4.0) has no notion of such tools, so without this the agent prints tables and waits for
+a typed letter.
 
 ## Why replace instead of compose
 
@@ -118,7 +120,7 @@ The steps below are written to be followed as they stand, by a person or an agen
    | `git --version` | any | install Git |
    | `pwsh --version` | 7.2 | Windows only: install PowerShell 7: <https://learn.microsoft.com/powershell/scripting/install/installing-powershell> |
    | `perl -v` | 5.10 | Linux and macOS only; it ships with Git and with the system |
-   | `specify --version` | 1.1.1 | `uv tool install specify-cli`, or `uv tool upgrade specify-cli`; without `uv`, install it first: <https://docs.astral.sh/uv/getting-started/installation/> |
+   | `specify --version` | 1.1.1 (tested up to 1.4.0) | `uv tool install specify-cli`, or `uv tool upgrade specify-cli`; without `uv`, install it first: <https://docs.astral.sh/uv/getting-started/installation/> |
    | `node --version` | 18 | needed only for the visual companion; see step 4 |
 
    If Git, PowerShell (Windows), Perl (Linux, macOS) or Spec Kit is missing or too old, stop and tell the user what to install. Do not
@@ -198,9 +200,9 @@ The steps below are written to be followed as they stand, by a person or an agen
      printed.
    - Any other exit code: the installer failed; report its output.
 
-6. **Check the template.** The output of `specify preset resolve spec-template` contains
-   `top layer from: intent`. It wraps long lines at the console width, so join the output into one
-   line before searching it.
+6. **Check the template.** The `TEMPLATE_CONTENT` that
+   `.specify/scripts/powershell/resolve-template.ps1 spec-template -Json` (or
+   `.specify/scripts/bash/resolve-template.sh spec-template --json`) prints contains `## Outcomes`.
 
 7. **Check the constitution.** Read `.specify/memory/constitution.md`. If it is still Spec Kit's
    unfilled template (headings like `[PRINCIPLE_1_NAME]`, with example principles in comments), it has
@@ -235,9 +237,8 @@ The steps below are written to be followed as they stand, by a person or an agen
    settings and credentials: commit the command folders, and if personal files such as
    `.claude/settings.local.json` appear in `git status`, point them out so the user can ignore them. On
    Windows with `core.autocrlf=true`, files can show as modified while `git diff` is empty: only their
-   line endings differ, and `git add` clears them with nothing to commit. The same effect makes
-   `specify integration upgrade` claim command files were modified since installation, and it exits 0 without
-   upgrading; check `git diff` before using `--force`. Committing is the user's call. Start a new agent
+   line endings differ, and `git add` clears them with nothing to commit. To upgrade Spec Kit later, see
+   "Upgrading Spec Kit" below. Committing is the user's call. Start a new agent
    session if the new commands do not appear.
 
 ### How the installer works
@@ -254,6 +255,22 @@ Commands are materialised at install time: rerun the script after updating the c
 `specify integration upgrade`, or after adding an integration. It is safe to run repeatedly; an extension
 left out with `-NoFeatureId` or `-NoCompanion` is removed, hooks included, if an earlier run installed
 it. An integration for which Spec Kit renders no intent command is reported as skipped, not installed.
+
+### Upgrading Spec Kit
+
+After `uv tool upgrade specify-cli`, the project still has the old core scripts in `.specify/scripts/`.
+To refresh them:
+
+1. Start from a clean `git status`, so the upgrade's changes can be reviewed.
+2. Run `specify integration upgrade <integration> --force` for each installed integration. Without
+   `--force` it always refuses: it sees this repository's commands as files modified since installation,
+   and it exits 0 without upgrading.
+3. Run the installer again (step 5).
+4. Check the template again (step 6), and review `git diff`.
+
+On a test project upgraded from 1.1.1 to 1.4.0 this refreshed the core scripts, kept the intent
+commands and the verify hook, kept Claude as the default integration, and removed the core
+`taskstoissues` command (see above).
 
 Projects that set rules in `.specify/memory/constitution.md` keep them; the commands read it. That is why
 step 7 checks it: a rule there that demands artifacts this preset makes optional gives the agent two
