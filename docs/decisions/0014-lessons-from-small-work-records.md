@@ -1,6 +1,6 @@
 # 0014. What a hand-written small-work record taught the preset
 
-Status: active, amended by [0016](0016-field-rules-and-trim.md)
+Status: active, amended by [0016](0016-field-rules-and-trim.md), [0019](0019-judge-intent-and-weigh-the-cost-of-evidence.md)
 Date: 2026-10-07
 
 ## Intent

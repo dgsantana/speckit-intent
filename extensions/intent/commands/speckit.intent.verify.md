@@ -20,8 +20,12 @@ Extension scripts below come in two runtimes: the `sh` form when `.specify/init-
 ## Principle
 
 A result is what was observed, not what was intended. Report a failure as plainly as a pass; a partial
-result is partial, not "mostly done". Reading the code is not a check. Verify changes checks, never the
-code under test or tasks.md: anything that fails is a Fail row, and the report sends it on (see Report).
+result is partial, not "mostly done". Reading the code is not a check. Judge each outcome by its intent:
+evidence that shows the outcome holds counts even when its form differs from the check's wording (another
+test of the same behaviour, the same path reached through a different call), provided it goes through what
+the outcome names. A difference only between the check's text and the evidence's form, with the outcome's
+behaviour shown, is wording, not a Partial. Verify changes checks, never the code under test or tasks.md:
+anything that fails is a Fail row, and the report sends it on (see Report).
 
 ## Asking the user
 
@@ -57,13 +61,15 @@ changes section; edit it directly, and a loosening still needs the user's confir
    after planning without a Target changes line", with what `git log -p -- <spec>` or `git diff -- <spec>`
    shows) and go on. `unrecorded`: note it for the report and go on.
 
-2. For each outcome, run its check exactly as written. A check that is a person's observation is run by
-   asking the user to do it or confirm what they saw, recorded with who, when and the artifact (a
-   screenshot, a log), checked by `user`. A check too long to repeat here may use this build's own run of
-   it, named with where, when and on which code it ran. A check that cannot run at all is Not run, with
-   what is needed. A person's observation recorded at a tasks.md checkpoint counts, with that
-   checkpoint's commit: it stands when the commits since did not change what it covered (`git diff
-   <commit> -- <the files it exercised>`); otherwise ask the user to look again at that part only.
+2. For each outcome, run its check, or gather evidence of the same behaviour in another form and say why it
+   shows the same thing. A check that is a person's observation is run by asking the user to do it or
+   confirm what they saw, recorded with who, when and the artifact (a screenshot, a log), checked by `user`.
+   A check too long to repeat here may use this build's own run of it, named with where, when and on which
+   code it ran. A slow check (an end-to-end run, a packaged build) runs once per verify run. A check that
+   cannot run at all is Not run, with what is needed. A person's observation recorded at a tasks.md
+   checkpoint counts, with that checkpoint's commit: it stands when the commits since did not change what it
+   covered (`git diff <commit> -- <the files it exercised>`); otherwise ask the user to look again at that
+   part only.
 
    Then read the changes under test (`git diff $(git merge-base HEAD <default branch>)`, uncommitted work
    included) and check the Constraints and existing behaviour they touch, including edits that reach
@@ -72,9 +78,9 @@ changes section; edit it directly, and a loosening still needs the user's confir
    failing. A gap the work did not cause goes under "found, not fixed".
 
 3. Judge each:
-   - **Pass**: the check ran and met its threshold.
+   - **Pass**: the check, or named equivalent evidence, met its threshold.
    - **Fail**: it ran and did not; quote the shortest decisive output.
-   - **Partial**: met in part, or proven in a different form than the outcome claims; say which part.
+   - **Partial**: met in part, or the evidence leaves a real risk unshown; say which part and which risk.
    - **Not run**: and why.
 
    If the check itself proved wrong (it tests something other than the outcome), say so. Seen failing: an
@@ -83,17 +89,28 @@ changes section; edit it directly, and a loosening still needs the user's confir
    before the change, or run with that behaviour reverted or broken. For a `Never:` check, that behaviour
    is the code that prevents the failure. An `Unchanged:` check also passes before and after the change.
    A check that only shows something exists (a file written, a value constructed, a call returning
-   success) does not count. A check not seen failing (no task note shows it, or this command tightened
-   it) keeps its result and is reported. A fix that tightens the check or makes it test the outcome may
-   be made here and run again (see Changing the target). A fix that loosens it (lowers a threshold or
-   drops the outcome) is not made here: judge against the check as written and ask the user.
+   success) does not count. A check that no partial break can isolate (it fails only with the feature
+   removed) may stand when it asserts the outcome's value, not mere success, with the reason on its task's
+   note; it is reported as not seen failing. A check not worth keeping is dropped rather than kept green;
+   dropping one of the spec's checks is a loosening (see Changing the target). A check not seen failing (no
+   task note shows it, or this command tightened it) keeps its result and is reported. A fix that tightens
+   the check or makes it test the outcome may be made here and run again (see Changing the target). A fix
+   that loosens it (lowers a threshold or drops the outcome) is not made here: a threshold or outcome is not
+   lowered by verify; ask the user.
+
+   Sort every finding into one of three: **defect** (the work behaves wrongly; fix it), **coverage gap**
+   (evidence missing for a risk that is real; name the risk), or **wording** (the check's text and the
+   evidence's form differ; record it, change no result for it). An edge case is a finding only when it can
+   happen with today's code and inputs, and its wrong handling would be noticed or would miss the intent.
+   The lines below Results (step 5) are these sorted findings.
 
 4. **Independent check**, only when the input asks for it, since a second agent costs the user tokens;
    never by default or from the `after_implement` hook. If this agent can start a sub-agent with a fresh
    context and read-only tools, give it the spec's Outcomes, Constraints and Edge cases, the results from
-   step 3 and the changes under test from step 2, and ask it to show the work does not meet them. A
-   failure it finds makes the outcome Fail, or Partial where it holds in part, with its finding as
-   evidence. If no such sub-agent is available, say so and go on.
+   step 3 and the changes under test from step 2, and ask it to show the work does not meet them, judged
+   by intent and with its findings sorted as in step 3, edge cases by the same test. Only a defect or a real
+   coverage gap it finds changes an outcome's result, to Fail, or Partial where it holds in part, with the
+   finding as evidence; wording findings are recorded. If no such sub-agent is available, say so and go on.
 
 5. Before replacing rows, note each outcome whose current row is Fail and that a task in a Convergence
    group of tasks.md serves: it has already had a fix. Then update the spec's Results: one row per

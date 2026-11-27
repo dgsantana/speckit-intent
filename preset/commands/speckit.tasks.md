@@ -73,8 +73,13 @@ changes section; edit it directly, and a loosening still needs the user's confir
      absent or broken: run before the change, or run with that behaviour reverted or broken. For a
      `Never:` check, that behaviour is the code that prevents the failure. An `Unchanged:` check also
      passes before and after the change. A check that only shows something exists (a file written, a
-     value constructed, a call returning success) does not count.
-   - Each task is small enough to finish and verify on its own.
+     value constructed, a call returning success) does not count. A check that no partial break can isolate
+   (it fails only with the feature removed) may stand when it asserts the outcome's value, not mere success,
+   with the reason on its task's note; it is reported as not seen failing. A check not worth keeping is
+   dropped rather than kept green; dropping one of the spec's checks is a loosening (see Changing the
+   target).
+   - - Each task is small enough to finish and verify on its own. A slow check (an end-to-end run, a
+   packaged build) runs once, in the last group, not after each task.
    - A task that depends on an Evidence claim tagged `assumption` starts by measuring it. If the
      measurement contradicts the claim, the outcome decides: correct the task in place, with an indented
      line under it saying why, and move the claim to `measured` in Evidence.

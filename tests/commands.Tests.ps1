@@ -55,10 +55,10 @@ Describe 'changing the target' {
 Describe 'seen failing' {
     It '<Name> states the seen-failing rule in the same words as the others' -ForEach $seenFailing {
         $text = (Get-Content -LiteralPath $Path -Raw) -replace '\s+', ' '
-        $match = [regex]::Match($text, 'Seen failing: .*?does not count\.')
+        $match = [regex]::Match($text, 'Seen failing: .*?\(see Changing the target\)\.')
         $match.Success | Should -BeTrue
         $tasks = (Get-Content -LiteralPath (Join-Path $repo 'preset/commands/speckit.tasks.md') -Raw) -replace '\s+', ' '
-        $match.Value | Should -BeExactly ([regex]::Match($tasks, 'Seen failing: .*?does not count\.').Value)
+        $match.Value | Should -BeExactly ([regex]::Match($tasks, 'Seen failing: .*?\(see Changing the target\)\.').Value)
     }
 }
 

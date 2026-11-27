@@ -58,12 +58,22 @@ Verification is not a task: the intent
 extension runs it after `implement`.
 
 **Results** (written by `speckit.intent.verify`): per outcome Pass, Fail, Partial or Not run, with the
-evidence, the code checked and who checked it. Verify changes no code; its report sends failures to
-`converge` and `implement` (see `extensions/intent/commands/speckit.intent.verify.md`).
+evidence, the code checked and who checked it. Verify judges each outcome by its intent: evidence of
+another form than the check's wording counts, and a difference nobody could notice is wording. It sorts
+findings as defect, coverage gap (a real risk left unshown) or wording; `converge` gives tasks to the first
+two only. Verify changes no code; its report sends failures to `converge` and `implement` (see
+`extensions/intent/commands/speckit.intent.verify.md` and decision 0019).
 
-**Two sizes.** `specify` labels each change `small` (a bug fix, or a change confined to a few files
-that adds no interface, data shape, dependency or decision others build on) or `normal`, says why, and
-the user can override it. A small change gets a spec of Goal, Outcomes and Results (for a bug, a single
+**Cost of evidence.** A check names the kind of evidence and its threshold, not a particular test or call
+path, and is the cheapest that can show its outcome. A slow check (an end-to-end run, a packaged build)
+is named only where nothing cheaper can show the outcome, and runs once at the end. Edge cases are notes
+for the builder; one becomes an outcome only when it can happen today and would be noticed. A project can
+specialise this in its own planning and testing guidance, for example naming its tiers of evidence.
+
+**Two sizes.** `specify` labels each change `small` by default (a bug fix, or any change that adds no
+interface, data shape, dependency or decision others build on, however many files it touches) or
+`normal`, says why, and the user can override it. A small change gets a spec of Goal, Outcomes and Results
+(for a bug, a single
 `Never:` outcome), a plan of Approach and Changes, and none of the target hash, decision records or stop
 rules below. In both sizes, every section that would be empty is left out.
 

@@ -1,6 +1,6 @@
 # 0008. Failure conditions as Never: outcomes
 
-Status: amended by 0018
+Status: amended by 0018, 0019
 Date: 2026-10-07
 
 ## Intent

@@ -1,6 +1,6 @@
 # 0018. A check counts once it has been seen failing
 
-Status: active
+Status: amended by 0019
 Date: 2026-10-27
 
 ## Intent

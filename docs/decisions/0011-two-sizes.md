@@ -1,6 +1,6 @@
 # 0011. Two sizes: small and normal
 
-Status: active
+Status: amended by 0019
 Date: 2026-10-07
 
 ## Intent

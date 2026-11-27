@@ -5,8 +5,9 @@
 Format: `- [ ] T### [P?] [O#,...] Description with file path`. `[P]` marks a task that can run in
 parallel with its neighbours; `[O#]` names the outcomes it serves. A task that proves an outcome names
 the check it adds or runs. The task that completes a check's change carries an indented line saying how
-the check was seen failing: what was reverted or broken, and the assertion that failed. A compile error,
-a failure elsewhere, or a check that only shows something exists does not count.
+the check was seen failing: what was reverted or broken, and the assertion that failed, or why it stands
+without. A compile error, a failure elsewhere, or a check that only shows something exists does not count.
+A slow check (an end-to-end run, a packaged build) runs once, in the last group, not after each task.
 
 ## When to stop and ask
 

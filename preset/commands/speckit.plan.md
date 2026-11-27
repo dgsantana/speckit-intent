@@ -77,7 +77,9 @@ changes section; edit it directly, and a loosening still needs the user's confir
      a change that serves no outcome is scope creep. Fix either before continuing.
    - Choices: only those hard to reverse or likely to be re-litigated, each with the rejected alternative
      and why. Choices the spec lists under Decided are the user's; follow them, do not repeat them here.
-   - Risks: what could make an outcome fail, and how the work finds out early.
+   - Risks: what could make an outcome fail, and how the work finds out early, with the cheapest
+     evidence that will show it; a slow check (an end-to-end run, a packaged build) belongs at the end,
+     not in each loop.
    - A conflict between the constitution and the spec, or a Choice that would replace an active decision
      record, is the user's to settle: ask once, then write the answer down.
    - If a question would be clearer shown than described (a layout, a diagram, visual options side by

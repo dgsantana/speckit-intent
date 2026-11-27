@@ -64,9 +64,10 @@ it or change it; do not ask the user to rank a list.
    a spec that contradicts the code is wrong before it starts.
 
 3. **Size.** Set `size` in the frontmatter and say which in one line, with why; the user may override it.
-   `small`: a bug fix, or a change confined to a few files that adds no interface, data shape,
-   dependency or decision others will build on. `normal`: anything else. A small spec has Goal, Outcomes
-   and Results, plus any other section that has something to say; a small change gets no target hash, no
+   `small` is the default: a bug fix, or a change that adds no interface, data shape, dependency or
+   decision others will build on, however many files it touches. `normal`: work that adds one of those, or
+   that needs checkpoints a person reviews between groups of tasks. A small spec has Goal, Outcomes and
+   Results, plus any other section that has something to say; a small change gets no target hash, no
    decision record and a two-section plan.
 
 4. **Fill the template.** Keep Goal, Outcomes and Results; remove every other section that would be empty.
@@ -79,9 +80,14 @@ it or change it; do not ask the user to rank a list.
      existing inputs is an `Unchanged:` outcome. For a bug, the outcome is a single `Never:` one: the
      reported behaviour does not occur. For other work, add a `Never:` outcome
      only for a failure a skeptical reviewer would try that no other outcome already rules out.
+     A check names the kind of evidence and its threshold (a test of the behaviour, a measurement in a
+     given build), not a particular test's name, call path or order of calls, unless the outcome is about
+     that path. Choose the cheapest evidence that can show the outcome; name a slow check (an end-to-end
+     run, a packaged build) only where cheaper evidence cannot show it, and expect it once, at the end.
    - Decided: choices the user has already made that the work must follow, with the options not taken.
-   - Constraints, out of scope, edge cases: one line each. An edge case whose wrong handling would miss
-     the intent becomes an outcome, usually `Never:`.
+   - Constraints, out of scope, edge cases: one line each. Edge cases are notes for the builder, not
+     obligations; one becomes an outcome, usually `Never:`, only when it can happen with today's code and
+   inputs, and its wrong handling would be noticed or would miss the intent.
    - Evidence: tag every claim measured, documented or assumption. Do not promote an assumption to fact
      without a measurement.
    - Open questions: at most three, only where the answer changes an outcome. For anything else, choose a

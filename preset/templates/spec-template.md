@@ -1,6 +1,6 @@
 ---
 id: [###-feature-slug]
-size: normal             # small | normal
+size: small              # small | normal
 status: draft            # draft | verified | partial | failed; dropped is set by hand
 created: [DATE]
 ---
@@ -23,7 +23,7 @@ cannot). For a bug, the outcome is a single `Never:` one: the reported behaviour
 
 | ID | Outcome | Check |
 |----|---------|-------|
-| O1 | [Observable behaviour, with numbers where they matter] | [Test name, command, or measurement and its pass threshold] |
+| O1 | [Observable behaviour, with numbers where they matter] | [Kind of evidence (a test of the behaviour, a measurement in a named build) and its pass threshold] |
 
 ## Decided
 
@@ -46,8 +46,9 @@ decision records that bind this work. One line each, with the reason when it is 
 
 ## Edge cases
 
-Notes for the builder. An edge case whose wrong handling would miss the intent is an outcome instead,
-usually a `Never:` one, so that it gets a check.
+Notes for the builder, not obligations. An edge case becomes an outcome, usually a `Never:` one, only
+when it can happen with today's code and inputs, and its wrong handling would be noticed or would miss
+the intent.
 
 - [Situation] -> [expected behaviour]
 

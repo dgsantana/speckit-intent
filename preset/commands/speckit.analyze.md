@@ -45,13 +45,17 @@ nothing. A finding is concrete: the line, what it says, what contradicts it.
    - **Coverage**: every outcome is served by a plan Change and by at least one task; every Change and task
      names an outcome that exists.
    - **Checks**: every outcome has a check with a pass threshold, and each ticked task that adds an
-     automated check says how it was seen failing, by this rule.
+     automated check says how it was seen failing, or why it stands without, by this rule.
      Seen failing: an automated check this work adds counts once it has been seen to fail on its own
      assertion, not on a compile error or a failure elsewhere, with the behaviour its outcome names
      absent or broken: run before the change, or run with that behaviour reverted or broken. For a
      `Never:` check, that behaviour is the code that prevents the failure. An `Unchanged:` check also
      passes before and after the change. A check that only shows something exists (a file written, a
-     value constructed, a call returning success) does not count.
+     value constructed, a call returning success) does not count. A check that no partial break can isolate
+   (it fails only with the feature removed) may stand when it asserts the outcome's value, not mere success,
+   with the reason on its task's note; it is reported as not seen failing. A check not worth keeping is
+   dropped rather than kept green; dropping one of the spec's checks is a loosening (see Changing the
+   target).
    - **Format**: every task line is `- [ ] T### [P?] [O#,...] Description with file path`, numbered in
      order.
    - **Consistency**: no constraint is broken by a plan Change; no plan Choice contradicts the spec or a
