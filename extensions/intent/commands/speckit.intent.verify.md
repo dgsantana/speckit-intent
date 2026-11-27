@@ -66,10 +66,12 @@ changes section; edit it directly, and a loosening still needs the user's confir
    confirm what they saw, recorded with who, when and the artifact (a screenshot, a log), checked by `user`.
    A check too long to repeat here may use this build's own run of it, named with where, when and on which
    code it ran. A slow check (an end-to-end run, a packaged build) runs once per verify run. A check that
-   cannot run at all is Not run, with what is needed. A person's observation recorded at a tasks.md
-   checkpoint counts, with that checkpoint's commit: it stands when the commits since did not change what it
-   covered (`git diff <commit> -- <the files it exercised>`); otherwise ask the user to look again at that
-   part only.
+   cannot run at all is Not run, with what is needed. A result recorded earlier (a person's observation at
+   a tasks.md checkpoint, or a Pass, Fail or Partial row an earlier run of this command wrote) stands when
+   its code checked is a commit, no file `git diff --name-only <that commit>` lists is within its check's
+   reach, and neither its outcome nor its check has changed since; its evidence then adds `carried from
+   <commit>`. In doubt, it does not stand: an observation is asked again for that part only, an automated
+   check runs again.
 
    Then read the changes under test (`git diff $(git merge-base HEAD <default branch>)`, uncommitted work
    included) and check the Constraints and existing behaviour they touch, including edits that reach
@@ -117,6 +119,8 @@ changes section; edit it directly, and a loosening still needs the user's confir
    outcome, with the result, the evidence (test or command, numbers, the task whose note shows it seen
    failing, where it ran and what that cannot prove), the code checked (a commit hash, or `uncommitted on
    <short HEAD>`), the date and checked by (`builder`, `user`, or `builder + independent`).
+   Write rows under `## Results` only (Outcomes rows also start `| O1 |`), then confirm with
+   `git diff -- <spec>` that nothing above Results changed but `status`, Evidence and Target changes.
    Replace the rows of outcomes checked in this run; keep
    the others. A row without a checked-by value was not written by this command: replace it if its outcome
    was checked now, otherwise mark it `not verified`. A re-run after an invalid attempt keeps the valid
@@ -126,7 +130,7 @@ changes section; edit it directly, and a loosening still needs the user's confir
 6. Set the spec's `status` from the whole table: `verified` when every outcome's row is Pass, `failed`
    when none is, `partial` otherwise. A run at a checkpoint that checks only the outcomes its groups
    reach writes their rows and leaves `status` as it is; `verified` comes only from a run that checked
-   every outcome on the final code.
+   every outcome on the final code, directly or by a result that stands as step 2 says.
 
 7. Correct the spec's Evidence where a claim's tier changed (an assumption now measured, or one found
    wrong). Measurements taken before the change, which motivated it, stay in Evidence; an outcome's
@@ -140,10 +144,13 @@ changes section; edit it directly, and a loosening still needs the user's confir
 - Anything noted on the way: an unexplained or unrecorded target, checks found wrong and any tightening
   made, `not verified` rows, regressions, "found, not fixed" gaps, Evidence corrections, results repeated
   outside Results, decision records to revisit.
-- Whether the results were checked by the builder alone; if so, that
-  `__SPECKIT_COMMAND_INTENT_VERIFY__ independent` adds a second agent's check at extra token cost.
+- Whether the results were checked by the builder alone, or carry an independent check that did not see
+  the latest commits; if so, that `__SPECKIT_COMMAND_INTENT_VERIFY__ independent` adds a second agent's
+  check at extra token cost.
 - The next step. For a Fail, Partial or regression, and for new behaviour the user names while reviewing:
-  change the target if needed (a new or changed outcome), then `__SPECKIT_COMMAND_CONVERGE__` appends the
+  a defect against what an outcome already says is fixed under it as it stands (its check may still be
+  tightened, step 3); only behaviour no outcome states becomes a new or changed outcome (see Changing the
+  target). Then `__SPECKIT_COMMAND_CONVERGE__` appends the
   fix tasks, then `__SPECKIT_COMMAND_IMPLEMENT__`, which verifies again. For a Not run: what is needed, for
   the user. For an outcome noted in step 5 as already fixed once and still failing: say so and ask the
   user how to proceed instead.

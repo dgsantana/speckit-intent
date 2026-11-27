@@ -78,7 +78,7 @@ changes section; edit it directly, and a loosening still needs the user's confir
    with the reason on its task's note; it is reported as not seen failing. A check not worth keeping is
    dropped rather than kept green; dropping one of the spec's checks is a loosening (see Changing the
    target).
-   - - Each task is small enough to finish and verify on its own. A slow check (an end-to-end run, a
+   - Each task is small enough to finish and verify on its own. A slow check (an end-to-end run, a
    packaged build) runs once, in the last group, not after each task.
    - A task that depends on an Evidence claim tagged `assumption` starts by measuring it. If the
      measurement contradicts the claim, the outcome decides: correct the task in place, with an indented
@@ -86,7 +86,7 @@ changes section; edit it directly, and a loosening still needs the user's confir
    - Keep the template's "When to stop and ask" section as it is for a `normal` spec, since building
      reads it from tasks.md; remove it for a `small` one. Keep the Done section, which says to run
      `__SPECKIT_COMMAND_INTENT_VERIFY__` when the tasks were done outside `implement`.
-   - No verification task: `__SPECKIT_COMMAND_INTENT_VERIFY__` runs every outcome's check after
+   - No verification task: `__SPECKIT_COMMAND_INTENT_VERIFY__` checks or carries every outcome after
      implementation, as the intent extension's `after_implement` hook. One exception: an outcome
      checked by a person's observation gets a task naming the observation (what to try, what to look
      for), since someone has to arrange it.

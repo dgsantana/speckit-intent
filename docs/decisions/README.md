@@ -53,7 +53,8 @@ A concrete trigger, not "if needed".
 | [0013 Build rules live in tasks.md; Results only from verify](0013-build-rules-in-tasks.md) | amended by 0015, 0016 |
 | [0014 What a hand-written small-work record taught the preset](0014-lessons-from-small-work-records.md) | amended by 0016, 0019 |
 | [0015 Verify catches regressions and keeps the history](0015-verify-regressions-and-history.md) | amended by 0016 |
-| [0016 Field-report rules after 0015, and a trim](0016-field-rules-and-trim.md) | amended by 0019 |
+| [0016 Field-report rules after 0015, and a trim](0016-field-rules-and-trim.md) | amended by 0019, 0020 |
 | [0017 Linux and macOS without PowerShell](0017-linux-support.md) | active |
 | [0018 A check counts once it has been seen failing](0018-seen-failing.md) | amended by 0019 |
 | [0019 Judge intent, and weigh the cost of evidence](0019-judge-intent-and-weigh-the-cost-of-evidence.md) | active |
+| [0020 Carry unchanged results, fix defects under their outcome](0020-carry-rows-fix-defects-under-their-outcome.md) | active |
