@@ -25,7 +25,7 @@ choice, the alternative rejected, why, and the decision record if it has one.
 
 ## Risks
 
-- - [What could make an outcome fail, and how the plan finds out early, with the cheapest evidence that
+- [What could make an outcome fail, and how the plan finds out early, with the cheapest evidence that
   shows it]
 
 ## Supporting documents

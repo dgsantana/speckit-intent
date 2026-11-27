@@ -67,7 +67,7 @@ changes section; edit it directly, and a loosening still needs the user's confir
 2. Read the spec, and the code and decision records it touches. Look for:
    - an outcome a reader could not observe, or whose check has no pass threshold;
    - two outcomes, or an outcome and a constraint, that cannot both hold;
-   - - an edge case with no expected behaviour (one where it can happen with today's code and inputs, and
+   - an edge case with no expected behaviour (one where it can happen with today's code and inputs, and
    its wrong handling would be noticed or would miss the intent);
    - a claim tagged `documented` or `assumption` that an outcome depends on;
    - the spec's own Open questions.
