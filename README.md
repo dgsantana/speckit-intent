@@ -61,12 +61,14 @@ extension runs it after `implement`.
 evidence, the code checked and who checked it. Verify judges each outcome by its intent: evidence of
 another form than the check's wording counts, and a difference nobody could notice is wording. It sorts
 findings as defect, coverage gap (a real risk left unshown) or wording; `converge` gives tasks to the first
-two only. Verify changes no code; its report sends failures to `converge` and `implement` (see
-`extensions/intent/commands/speckit.intent.verify.md` and decision 0019).
+two only. A defect against what an outcome already says is fixed under it as it stands; only behaviour no
+outcome states changes the target. Verify changes no code; its report sends failures to `converge` and
+`implement` (see `extensions/intent/commands/speckit.intent.verify.md` and decisions 0019 and 0020).
 
 **Cost of evidence.** A check names the kind of evidence and its threshold, not a particular test or call
 path, and is the cheapest that can show its outcome. A slow check (an end-to-end run, a packaged build)
-is named only where nothing cheaper can show the outcome, and runs once at the end. Edge cases are notes
+is named only where nothing cheaper can show the outcome, and runs once at the end. A later verify re-runs
+only the checks whose reach the commits since changed, and carries the rest from their commit. Edge cases are notes
 for the builder; one becomes an outcome only when it can happen today and would be noticed. A project can
 specialise this in its own planning and testing guidance, for example naming its tiers of evidence.
 

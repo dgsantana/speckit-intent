@@ -38,7 +38,7 @@ Checkpoint (user review): [what to try, and what to look for]
 
 ## Done
 
-Verification is not a task: the intent extension runs every outcome's check after `implement` and writes
+Verification is not a task: the intent extension checks or carries every outcome after `implement` and writes
 the spec's Results. If these tasks were done outside `implement`, run the intent extension's verify
 command before calling the work done. Results are written only by it; a task note links to a Results
 row rather than repeating its numbers.

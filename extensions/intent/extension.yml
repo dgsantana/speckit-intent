@@ -4,7 +4,7 @@ extension:
   id: intent
   name: "Intent Verification"
   version: "0.1.0"
-  description: "Run every outcome's check in an intent spec and record what happened in its Results section"
+  description: "Check or carry every outcome of an intent spec and record what happened in its Results section"
   author: "Daniel Santana"
   repository: https://github.com/dgsantana/speckit-intent
   license: MIT
