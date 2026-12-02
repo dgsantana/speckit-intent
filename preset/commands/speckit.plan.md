@@ -58,6 +58,9 @@ changes section; edit it directly, and a loosening still needs the user's confir
 
 ## Steps
 
+These steps are the default route. An agent may reach the result they leave another way (parallel
+readers, competing designs, several reviewers), provided it leaves the same record.
+
 1. Run `{SCRIPT}` from the repository root and parse FEATURE_SPEC, IMPL_PLAN, FEATURE_DIR and BRANCH.
    BRANCH is a suggested name only; the script creates no branch. If the project works on feature
    branches and the current branch is not one for this work, say so in the report.

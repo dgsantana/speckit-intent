@@ -58,6 +58,9 @@ changes section; edit it directly, and a loosening still needs the user's confir
 
 ## Steps
 
+These steps are the default route. An agent may reach the result they leave another way (parallel
+readers, competing designs, several reviewers), provided it leaves the same record.
+
 1. Run `{SCRIPT}` from the repository root and parse FEATURE_DIR, TASKS_TEMPLATE_CONTENT (or read
    TASKS_TEMPLATE) and AVAILABLE_DOCS.
 
@@ -69,17 +72,19 @@ changes section; edit it directly, and a loosening still needs the user's confir
    - Group tasks so each group reaches an outcome end to end, the most valuable first. No empty phases.
    - Where an outcome has an automated check, its task follows this rule.
      Seen failing: an automated check this work adds counts once it has been seen to fail on its own
-     assertion, not on a compile error or a failure elsewhere, with the behaviour its outcome names
-     absent or broken: run before the change, or run with that behaviour reverted or broken. For a
-     `Never:` check, that behaviour is the code that prevents the failure. An `Unchanged:` check also
-     passes before and after the change. A check that only shows something exists (a file written, a
-     value constructed, a call returning success) does not count. A check that no partial break can isolate
-   (it fails only with the feature removed) may stand when it asserts the outcome's value, not mere success,
-   with the reason on its task's note; it is reported as not seen failing. A check not worth keeping is
-   dropped rather than kept green; dropping one of the spec's checks is a loosening (see Changing the
-   target).
-   - Each task is small enough to finish and verify on its own. A slow check (an end-to-end run, a
-   packaged build) runs once, in the last group, not after each task.
+     assertion, not on a compile error or a failure elsewhere, with the behaviour its outcome names absent
+     or broken: run before the change, or run with that behaviour reverted or broken. Breaks for one suite
+     may share one run, since each failing assertion names its case; a break that cannot be scripted is
+     applied by hand once and undone afterwards. For a `Never:` check, that behaviour is the code that
+     prevents the failure. An `Unchanged:` check also passes before and after the change. A check that only
+     shows something exists (a file written, a value constructed, a call returning success) does not count.
+     A check that no partial break can isolate (it fails only with the feature removed) may stand when it
+     asserts the outcome's value, not mere success, with the reason on its task's note; it is reported as
+     not seen failing. A check not worth keeping is dropped rather than kept green; dropping one of the
+     spec's checks is a loosening (see Changing the target).
+   - Each task is small enough to finish and verify on its own. A slow check (an end-to-end run, a packaged
+     build) runs once, in the last group, not after each task. A `small` spec gets one task per outcome
+     unless the work needs an order.
    - A task that depends on an Evidence claim tagged `assumption` starts by measuring it. If the
      measurement contradicts the claim, the outcome decides: correct the task in place, with an indented
      line under it saying why, and move the claim to `measured` in Evidence.

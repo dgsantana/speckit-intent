@@ -33,6 +33,9 @@ existing task, no spec, no plan and no code.
 
 ## Steps
 
+These steps are the default route. An agent may reach the result they leave another way (parallel
+readers, competing designs, several reviewers), provided it leaves the same record.
+
 1. Run `{SCRIPT}` from the repository root and parse FEATURE_DIR. Read spec.md, plan.md and tasks.md.
 
 2. For each outcome, read the code the plan and tasks name for it and decide whether it is reached:
@@ -50,14 +53,16 @@ existing task, no spec, no plan and no code.
    `## Convergence 2` and so on if one exists) with one task per gap, continuing the T### sequence, in
    the same format: `- [ ] T### [O#] Description with file path`, following this rule.
    Seen failing: an automated check this work adds counts once it has been seen to fail on its own
-   assertion, not on a compile error or a failure elsewhere, with the behaviour its outcome names absent
-   or broken: run before the change, or run with that behaviour reverted or broken. For a `Never:` check,
-   that behaviour is the code that prevents the failure. An `Unchanged:` check also passes before and
-   after the change. A check that only shows something exists (a file written, a value constructed, a
-   call returning success) does not count. A check that no partial break can isolate (it fails only with the
-   feature removed) may stand when it asserts the outcome's value, not mere success, with the reason on its
-   task's note; it is reported as not seen failing. A check not worth keeping is dropped rather than kept
-   green; dropping one of the spec's checks is a loosening (see Changing the target). Add no verification
+   assertion, not on a compile error or a failure elsewhere, with the behaviour its outcome names absent or
+   broken: run before the change, or run with that behaviour reverted or broken. Breaks for one suite may
+   share one run, since each failing assertion names its case; a break that cannot be scripted is applied by
+   hand once and undone afterwards. For a `Never:` check, that behaviour is the code that prevents the
+   failure. An `Unchanged:` check also passes before and after the change. A check that only shows something
+   exists (a file written, a value constructed, a call returning success) does not count. A check that no
+   partial break can isolate (it fails only with the feature removed) may stand when it asserts the
+   outcome's value, not mere success, with the reason on its task's note; it is reported as not seen
+   failing. A check not worth keeping is dropped rather than kept green; dropping one of the spec's checks
+   is a loosening (see Changing the target). Add no verification
    task; verification runs after implementation as a hook.
 
 ## Report
