@@ -9,8 +9,10 @@ $ARGUMENTS
 ```
 
 The input may name a feature directory or particular outcomes; otherwise verify every outcome of the
-feature in `.specify/feature.json`. The word `independent` in the input asks for the independent check
-in step 4; without it, that step is skipped.
+feature in `.specify/feature.json`. Step 4's independent check runs once per spec: when no Results row is
+yet checked by `builder + independent` or `independent`. The word `independent` in the input asks for it
+again. When this command itself runs in a context that did not build the work (a project may run verify
+in a sub-agent), that run is the independent check: step 4 is skipped and its rows say `independent`.
 
 ## Scripts
 
@@ -54,6 +56,9 @@ changes section; edit it directly, and a loosening still needs the user's confir
 
 ## Steps
 
+These steps are the default route. An agent may reach the result they leave another way (parallel
+readers, competing designs, several reviewers), provided it leaves the same record.
+
 1. Read `.specify/feature.json` for the feature directory, then its `spec.md` and `tasks.md`. For a
    `normal` spec, run
    `.specify/extensions/intent/scripts/bash/target-hash.sh --check` (sh) or `pwsh -NoProfile -File .specify/extensions/intent/scripts/powershell/target-hash.ps1 -Check` (ps).
@@ -87,18 +92,19 @@ changes section; edit it directly, and a loosening still needs the user's confir
 
    If the check itself proved wrong (it tests something other than the outcome), say so. Seen failing: an
    automated check this work adds counts once it has been seen to fail on its own assertion, not on a
-   compile error or a failure elsewhere, with the behaviour its outcome names absent or broken: run
-   before the change, or run with that behaviour reverted or broken. For a `Never:` check, that behaviour
-   is the code that prevents the failure. An `Unchanged:` check also passes before and after the change.
-   A check that only shows something exists (a file written, a value constructed, a call returning
-   success) does not count. A check that no partial break can isolate (it fails only with the feature
-   removed) may stand when it asserts the outcome's value, not mere success, with the reason on its task's
-   note; it is reported as not seen failing. A check not worth keeping is dropped rather than kept green;
-   dropping one of the spec's checks is a loosening (see Changing the target). A check not seen failing (no
-   task note shows it, or this command tightened it) keeps its result and is reported. A fix that tightens
-   the check or makes it test the outcome may be made here and run again (see Changing the target). A fix
-   that loosens it (lowers a threshold or drops the outcome) is not made here: a threshold or outcome is not
-   lowered by verify; ask the user.
+   compile error or a failure elsewhere, with the behaviour its outcome names absent or broken: run before
+   the change, or run with that behaviour reverted or broken. Breaks for one suite may share one run, since
+   each failing assertion names its case; a break that cannot be scripted is applied by hand once and undone
+   afterwards. For a `Never:` check, that behaviour is the code that prevents the failure. An `Unchanged:`
+   check also passes before and after the change. A check that only shows something exists (a file written,
+   a value constructed, a call returning success) does not count. A check that no partial break can isolate
+   (it fails only with the feature removed) may stand when it asserts the outcome's value, not mere success,
+   with the reason on its task's note; it is reported as not seen failing. A check not worth keeping is
+   dropped rather than kept green; dropping one of the spec's checks is a loosening (see Changing the
+   target). A check not seen failing (no task note shows it, or this command tightened it) keeps its result
+   and is reported. A fix that tightens the check or makes it test the outcome may be made here and run
+   again (see Changing the target). A fix that loosens it (lowers a threshold or drops the outcome) is not
+   made here: a threshold or outcome is not lowered by verify; ask the user.
 
    Sort every finding into one of three: **defect** (the work behaves wrongly; fix it), **coverage gap**
    (evidence missing for a risk that is real; name the risk), or **wording** (the check's text and the
@@ -106,19 +112,22 @@ changes section; edit it directly, and a loosening still needs the user's confir
    happen with today's code and inputs, and its wrong handling would be noticed or would miss the intent.
    The lines below Results (step 5) are these sorted findings.
 
-4. **Independent check**, only when the input asks for it, since a second agent costs the user tokens;
-   never by default or from the `after_implement` hook. If this agent can start a sub-agent with a fresh
-   context and read-only tools, give it the spec's Outcomes, Constraints and Edge cases, the results from
-   step 3 and the changes under test from step 2, and ask it to show the work does not meet them, judged
-   by intent and with its findings sorted as in step 3, edge cases by the same test. Only a defect or a real
-   coverage gap it finds changes an outcome's result, to Fail, or Partial where it holds in part, with the
-   finding as evidence; wording findings are recorded. If no such sub-agent is available, say so and go on.
+4. **Independent check**, once per spec as the input section says: a check from a context that did not
+   build the work. Give it the spec's Outcomes, Constraints and Edge cases, the results from step 3 and the
+   changes under test from step 2, and ask it to show the work does not meet them, judged by intent and with
+   its findings sorted as in step 3, edge cases by the same test. How many agents and how they are arranged
+   is this agent's choice: one sub-agent with a fresh context and read-only tools is the default; reviewers
+   with different lenses, whose findings others try to refute, are another. Only a defect or a real coverage
+   gap that survives changes an outcome's result, to Fail, or Partial where it holds in part, with the
+   finding as evidence; wording findings are recorded. If this agent cannot start a sub-agent, say so, and
+   the user decides whether to get a check another way.
 
 5. Before replacing rows, note each outcome whose current row is Fail and that a task in a Convergence
    group of tasks.md serves: it has already had a fix. Then update the spec's Results: one row per
    outcome, with the result, the evidence (test or command, numbers, the task whose note shows it seen
    failing, where it ran and what that cannot prove), the code checked (a commit hash, or `uncommitted on
-   <short HEAD>`), the date and checked by (`builder`, `user`, or `builder + independent`).
+   <short HEAD>`), the date and checked by (`builder`, `user`, `builder + independent`, or `independent`
+   for a run from a context that did not build the work; add `+ user` where the user's observation counts).
    Write rows under `## Results` only (Outcomes rows also start `| O1 |`), then confirm with
    `git diff -- <spec>` that nothing above Results changed but `status`, Evidence and Target changes.
    Replace the rows of outcomes checked in this run; keep
@@ -144,9 +153,8 @@ changes section; edit it directly, and a loosening still needs the user's confir
 - Anything noted on the way: an unexplained or unrecorded target, checks found wrong and any tightening
   made, `not verified` rows, regressions, "found, not fixed" gaps, Evidence corrections, results repeated
   outside Results, decision records to revisit.
-- Whether the results were checked by the builder alone, or carry an independent check that did not see
-  the latest commits; if so, that `__SPECKIT_COMMAND_INTENT_VERIFY__ independent` adds a second agent's
-  check at extra token cost.
+- How the independent check was arranged, or why there was none; and whether it saw the latest commits.
+  If not, `__SPECKIT_COMMAND_INTENT_VERIFY__ independent` asks for another, at extra token cost.
 - The next step. For a Fail, Partial or regression, and for new behaviour the user names while reviewing:
   a defect against what an outcome already says is fixed under it as it stands (its check may still be
   tightened, step 3); only behaviour no outcome states becomes a new or changed outcome (see Changing the

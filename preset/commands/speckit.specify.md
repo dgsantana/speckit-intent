@@ -47,6 +47,9 @@ it or change it; do not ask the user to rank a list.
 
 ## Steps
 
+These steps are the default route. An agent may reach the result they leave another way (parallel
+readers, competing designs, several reviewers), provided it leaves the same record.
+
 1. **Feature directory.** If `SPECIFY_FEATURE_DIRECTORY` is set, whether the user gave it or a
    `before_specify` hook allocated it, that is the directory; do not derive another name over it.
    Otherwise derive a 2-4 word slug from the description and number it from `.specify/init-options.json`

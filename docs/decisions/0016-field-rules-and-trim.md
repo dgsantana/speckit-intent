@@ -1,6 +1,6 @@
 # 0016. Field-report rules after 0015, and a trim
 
-Status: amended by 0019, 0020
+Status: amended by 0019, 0020, 0021
 Date: 2026-10-07
 
 ## Intent

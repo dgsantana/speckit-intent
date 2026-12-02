@@ -102,9 +102,18 @@ run; `tasks.md` ends by saying to run verify then, and `analyze` flags ticked ta
 Results. An outcome's measured result lives in Results; other files point to its row. Measurements taken
 before the change, which motivated it, stay in Evidence.
 
-`intent.verify` is run by the agent that built the work. Adding `independent` to its input
-(`/speckit-intent-verify independent` in Claude Code) also has a fresh, read-only sub-agent try to show
-the work fails. It never runs by default: a second agent costs tokens.
+`intent.verify` is run by the agent that built the work. Once per spec it also has a context that did not
+build the work try to show it fails: one fresh, read-only sub-agent by default, or a panel of reviewers
+whose findings others try to refute, where the agent can run one. Adding `independent` to its input asks
+for another such check.
+
+The outcomes with their checks, the Results, the decision records, the target hash and the user's
+decisions are the target, and they are the same on every agent. Each command's steps are the default
+route to it; an agent that can orchestrate sub-agents may take another, provided it leaves the same
+record (decision 0021). Writing code stays in one context unless the user agrees to split a small,
+self-contained piece. A verify that runs in a context that did not build the work is itself the independent
+check, and its rows say `independent`. Seen failing is unchanged: every automated check the work adds is seen
+to fail once, and breaks for one suite may share one run.
 
 ## Install in a project
 
